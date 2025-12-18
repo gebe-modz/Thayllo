@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Especial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* RESET E ESTILOS GERAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --rosa-suave: #ffe6f2;
+            --rosa-medio: #ffb8da;
+            --rosa-escuro: #ff85b3;
+            --preto-suave: #333;
+            --preto-medio: #222;
+            --branco: #fff;
+            --sombra: rgba(0, 0, 0, 0.08);
+            --vermelho-coracao: #ff4d6d;
+            --verde-agua: #36d1dc;
+            --roxo-vampiro: #8a2387;
+        }
+
+        body {
+            background-color: var(--rosa-suave);
+            color: var(--preto-suave);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* CARD PRINCIPAL */
+        .card {
+            background-color: var(--branco);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px var(--sombra);
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease-out;
+            border: 2px solid var(--rosa-escuro);
+        }
+
+        /* TIPOGRAFIA */
+        h1 {
+            font-size: 2.4rem;
+            margin-bottom: 30px;
+            color: var(--preto-medio);
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--preto-medio);
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: var(--preto-medio);
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .dica {
+            font-size: 0.95rem;
+            color: #666;
+            margin-top: 25px;
+            font-style: italic;
+        }
+
+        /* BOTÕES */
+        .btn-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin: 35px 0;
+        }
+
+        .btn {
+            padding: 20px 40px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-width: 220px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .btn-sereia {
+            background: linear-gradient(135deg, var(--verde-agua), #5b86e5);
+            color: white;
+        }
+
+        .btn-vampira {
+            background: linear-gradient(135deg, var(--roxo-vampiro), #f27121);
+            color: white;
+        }
+
+        .btn-sim {
+            background: linear-gradient(135deg, #56ab2f, #a8e063);
+            color: white;
+        }
+
+        .btn-nao {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: white;
+        }
+
+        .btn-voltar {
+            background: linear-gradient(135deg, var(--roxo-vampiro), var(--rosa-escuro));
+            color: white;
+            margin-top: 25px;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* BALÕES */
+        .balloon-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 50px 0;
+            min-height: 350px;
+            align-items: center;
+        }
+
+        .balloon {
+            width: 90px;
+            height: 110px;
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: float 5s ease-in-out infinite;
+            box-shadow: inset -10px -10px 10px rgba(0, 0, 0, 0.1), 5px 5px 15px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 50px;
+            background-color: var(--preto-suave);
+            opacity: 0.7;
+        }
+
+        .balloon:hover {
+            transform: scale(1.15);
+        }
+
+        .balloon-1 { background: linear-gradient(135deg, #ff9a9e, #fad0c4); animation-delay: 0s; }
+        .balloon-2 { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); animation-delay: 0.6s; }
+        .balloon-3 { background: linear-gradient(135deg, #ffecd2, #fcb69f); animation-delay: 1.2s; }
+        .balloon-4 { background: linear-gradient(135deg, #84fab0, #8fd3f4); animation-delay: 1.8s; }
+        .balloon-5 { background: linear-gradient(135deg, #d4fc79, #96e6a1); animation-delay: 0.3s; }
+        .balloon-6 { background: linear-gradient(135deg, #a6c0fe, #f68084); animation-delay: 0.9s; }
+        .balloon-7 { background: linear-gradient(135deg, #fccb90, #d57eeb); animation-delay: 1.5s; }
+        .balloon-8 { background: linear-gradient(135deg, #e0c3fc, #8ec5fc); animation-delay: 2.1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-25px); }
+        }
+
+        .balloon.popped {
+            animation: pop 0.6s forwards;
+        }
+
+        /* FORMULÁRIO */
+        .question-container {
+            margin: 30px 0;
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--preto-medio);
+            font-size: 1.2rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid var(--rosa-medio);
+            border-radius: 12px;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--rosa-escuro);
+            box-shadow: 0 0 0 3px rgba(255, 133, 179, 0.25);
+        }
+
+        .help-text {
+            font-size: 0.95rem;
+            color: #666;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        .error-text {
+            color: #ff4d4d;
+            font-size: 0.95rem;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .attempts {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--rosa-escuro), var(--roxo-vampiro));
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            animation: pulse 2s infinite;
+            font-size: 1.2rem;
+        }
+
+        /* CORAÇÕES */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 28px;
+            color: var(--vermelho-coracao);
+            animation: heartFloat 6s linear forwards;
+            opacity: 0.8;
+        }
+
+        /* PRESENTE */
+        .present-container {
+            position: relative;
+            margin: 50px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 250px;
+        }
+
+        .present {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            position: relative;
+            border-radius: 15px;
+            cursor: pointer;
+            animation: pulse-present 2s infinite;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--preto-medio);
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .present::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            border-radius: 50%;
+        }
+
+        .present::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 20px;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            border-radius: 10px;
+        }
+
+        .present:hover {
+            transform: scale(1.1);
+        }
+
+        /* PÁGINA DO PRESENTE */
+        .present-content {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 20px;
+            margin-top: 40px;
+            max-width: 750px;
+            text-align: left;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            border: 3px dashed var(--rosa-escuro);
+        }
+
+        /* UTILITIES */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mt-30 {
+            margin-top: 30px;
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes pulse-present {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-150px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.7rem; }
+            h3 { font-size: 1.4rem; }
+            
+            .card { padding: 30px 20px; }
+            
+            .btn {
+                min-width: 180px;
+                padding: 18px 30px;
+                font-size: 1.2rem;
+            }
+            
+            .balloon {
+                width: 75px;
+                height: 95px;
+            }
+            
+            .present {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .btn-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .balloon {
+                width: 65px;
+                height: 85px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- TELA INICIAL -->
+        <section id="home-screen" class="card">
+            <h1>Na sua vida passada, você era:</h1>
+            <div class="btn-container">
+                <button id="btnSereia" class="btn btn-sereia">
+                    <i class="fas fa-water"></i> Sereia
+                </button>
+                <button id="btnVampira" class="btn btn-vampira">
+                    <i class="fas fa-moon"></i> Vampira
+                </button>
+            </div>
+            <p class="dica">Thayllo já respondeu essa pergunta no dia 09/12/2025</p>
+        </section>
+
+        <!-- PÁGINA SEREIA - BALÕES -->
+        <section id="balloon-screen" class="card hidden">
+            <h2>Estoure o balão correto</h2>
+            <div class="balloon-container" id="balloon-container">
+                <!-- Balões serão gerados por JavaScript -->
+            </div>
+            <p>Tente encontrar o balão especial!</p>
+        </section>
+
+        <!-- PÁGINA DAS 3 PERGUNTAS -->
+        <section id="questions-screen" class="card hidden">
+            <div class="attempts" id="attempts">Tentativas restantes: 3</div>
+            
+            <div id="question-1" class="question-container">
+                <h3>1. Qual o dia que voces se conheceu?</h3>
+                <div class="input-group">
+                    <label for="date1">Data (DD/MM/AAAA):</label>
+                    <input type="text" id="date1" placeholder="Ex.: 01/01/2000" maxlength="10">
+                    <div class="help-text">ex.: 01/01/2000</div>
+                    <div class="error-text" id="error-date1"> (ex.: 01/01/2000)</div>
+                </div>
+                <button id="next1" class="btn btn-sereia">
+                    Próxima Pergunta
+                </button>
+            </div>
+            
+            <div id="question-2" class="question-container hidden">
+                <h3>2. Você realmente ama Thayllo?</h3>
+                <div class="btn-container">
+                    <button id="btnYes" class="btn btn-sim">
+                        Sim
+                    </button>
+                    <button id="btnNo" class="btn btn-nao">
+                        Não
+                    </button>
+                </div>
+                <button id="next2" class="btn btn-sereia">
+                    Próxima Pergunta
+                </button>
+            </div>
+            
+            <div id="question-3" class="question-container hidden">
+                <h3>3. Qual o dia que vocês começaram a namorar?</h3>
+                <div class="input-group">
+                    <label for="date2">Data (DD/MM/AAAA):</label>
+                    <input type="text" id="date2" placeholder="Ex.: 01/01/2000" maxlength="10">
+                    <div class="help-text">Formato: DD/MM/AAAA — ex.: 01/01/2000</div>
+                    <div class="error-text" id="error-date2">Formato inválido. Use DD/MM/AAAA (ex.: 01/01/2000)</div>
+                </div>
+                <button id="submitAnswers" class="btn btn-sereia">
+                    Verificar Respostas
+                </button>
+            </div>
+        </section>
+
+        <!-- PÁGINA VAMPIRA -->
+        <section id="vampire-screen" class="card hidden">
+            <h2>Você realmente acha que é essa a questão?</h2>
+            <div class="btn-container">
+                <button id="vampireYes" class="btn btn-sim">
+                    Sim
+                </button>
+                <button id="vampireNo" class="btn btn-nao">
+                    Não
+                </button>
+            </div>
+            <p id="vampireMessage" class="hidden mt-30"></p>
+        </section>
+
+        <!-- PÁGINA DO PRESENTE -->
+        <section id="present-screen" class="card hidden">
+            <h2>finalmente, ne amor? chegou no final rs!</h2>
+            <div class="present-container">
+                <div class="present" id="presentBox">
+                    Clique para abrir
+                </div>
+            </div>
+            
+            <div id="present-content" class="present-content hidden">
+                <!-- =========================================== -->
+                <!-- INSERIR AQUI O TEXTO PERSONALIZADO DO PRESENTE -->
+                <!-- =========================================== -->
+                
+                <h3 style="text-align: center; color: #ff4081; margin-bottom: 30px;">
+                    e pequeno e simples mas eu fiz de coração
+                </h3>
+                
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 25px;">
+                    so nao se apaixona rs
+                </p>
+                
+                <div style="background: #ffe6f2; padding: 25px; border-radius: 15px; margin: 30px 0;">
+                    <p style="font-style: italic; font-size: 1.15rem; color: #333;">
+                        "Ne, sei que esse texto vai ser pequeno pelo visto, porra, mas eu sei, mas pelo menos eu fiz né? Então. Tipo 2 anos de amizade e muito, muito mesmo, muito pra uma amizade que começou na web, a gente foi muito amigos por 1 ano e 10/11 meses por aí, não so amigos, por quê a gente era muito próximo, muito, muito ao ponto de confundir nós como um casal, normal, mas durante esse tempo todo nossa amizade nunca foi aquela passageira, e nenhum de nós e aquela pessoa que só está ali por estar, não, nós sempre era conversando, sempre, tinha um dia que a gente ficava sem conversar, claro, tu ficou sem celular e nos ficou 1/2 mês sem se falar, por um lado foi bom e pelo outro ruim, mas nada mudou, graças a deus, né? Isso só foi pra comprovar que a amizade que nós tinha e tem e aquela que vai durar pra eternidade, claro, hoje não somos só amigos, nós agora somos namorados, mas mesmo assim tu e minha amiga ainda, nada vai mudar, tu vai ser tudo pra mim, tudo que eu vou precisar, amiga, psicóloga e etc, então não vou precisar de nada além de tu, a gente nunca teve 1 briga se quer, mas e sempre um estranhando o outro do nada, dura 3 a 5 minutos KKKKKKKKKKKKKK, que ódio do teclado, tô escrevendo e aperto na buceta do emoji, sim, além disso tudo eu te amo muito, muito mesmo, tu sabe muito bem disso, nesses 2 anos que nós se conheceu, tu me fez fazer várias coisas, principalmente me "abrir" pra tu, difícil? Não, mas desde sempre eu era fechado, conversava, e sempre igual, mas de um tempo pra cá, tu veio me amadurecendo mais, era pra mim tá dormindo, comecei a escrever isso dia "09/12/2025" as "05:55 HS", sim, era pra mim tá dormindo, mas como esse dia que eu disse, tua tia tomou teu celular, voltando, tu fez eu ser mais maduro das coisas, antes eu era super brincalhão, levava tudo na brincadeira, sempre rindo e tirando onda com tu, mas tu me fez perceber que tem momentos que realmente tem que parar de brincadeira e levar mais a sério, amadurecer mais, nós sempre foi de conversar muito, nós sempre foi aleatório, tipo, MUITO MESMO, ao ponto de falar sobre CANAL DE TV, a gente era tão aleatório que foi assim que tudo começou, um dia qualquer, uma conversa aleatória, tu me achando um noiadinho, né RS, eu falando minhas merda no grupo, né, por que eu era atentado, aí nos começou a se falar por lá, bom, tu diz que foi eu que mandei mensagem pra tu, mas eu lembro exatamente o que tu mandou e a hora KKKKKKKKKK, estranho, mas eu sei, tu disse "em julho", era 16:33, só fui responder tu era 16:40, por que não tinha visto, nesse mesmo dia, eu tinha chorado tanto, mas né, não e o assunto, sim, tu mandou a primeira mensagem, e sabe por que tu mandou: "em julho"? Por quê nós tava conversando sobre qual dia alguém completava ano, tu foi e falou no meu privado, foi nessa mensagem que tudo começou, foi tanta coisa que aconteceu com nós, tanta coisa pra se falar, né? Mas voltando, e era tudo escrevendo, nada de áudio, ligação, tudo escrevendo, tudo por causa de vergonha, mas depois de tudo, nós perdeu a vergonha e pronto, eu era inseguro de tudo, né, RS, sou ainda né, por que de perfeito a única coisa que eu sou e sendo teu namorado, rsrsrs, sim, e também né, 2 mês de namoro rsrsrs, e tudo tão bom, nada e repetitivo, todo mês a gente lembra de tudo que nós viveu nesses 2 anos, TODO MES, sempre as mesma lembrança e as mesma conversa, sim, eu era fechado, mas sentia ciúmes de tu, sentia muito, ainda sinto né, eu tinha ciúmes quando tu falava dos caba que já queria ficar com tu, dos caba que tu conversava, né, RS, de tudo, absolutamente tudo, tu e tudo pra mim, tudo mesmo, tu e, vai ser e assim continuará, nada vai mudar, né? Enfim. Tenho  um medo absoluto de te perder, sabendo que não vou, eu te amo tanto que dá até vontade de chorar, sim, eu fico com vontade de chorar por causa disso, e que eu te amo demais, te amo muito, nós ainda vai se ver pessoalmente, vai demorar? Creio que não, se Deus quiser vai dá certo, quando nós se ver, vou fazer tanta coisa com tu, te abraçar bem forte, falar com tu gaguejando, aiaai, pode até demorar mas eu vou, não "ia'' eu vou, bom, como tu sabe que eu amo tu demais e tals, né RS, vai continuar assim pra sempre se depender de nós, Deus queira que tu não encontre uma pessoa que impossívelmente na tua cabeça seja melhor que eu, que sempre vai ser eu em tudo pra tu, se um dia tu me deixa pra trás, ali mesmo eu fico, não vou andar, muito menos voltar atrás, ali onde me deixou, ali onde vou ficar, mas tu nunca fará isso comigo, claro, tu me ama, eu te amo, que assim seja, assim continue, nada mude, só o amor que aumente, já quero adiantar logo né rsrs, vamos fazer aquelas promessas que nós fez se tornarem realidade, ter 1 filho, morar juntos e mais algumas aí, a gente já vai completar 15 anos, vamos ser duas crianças ainda? Não, sim, isso da vontade de chorar, nós se conheceu com 12 anos de idades, duas crianças literalmente, agora nós vai completar 15, e tão rápido, foi tão rápido, muito mesmo, nós tá fazendo a infância um do outro, o destino sempre arrasando, thallyta, olha, eu nunca fui de me apegar tanto a uma menina assim, nunca realmente amei uma igual eu amo tu, já conversei com algumas, sim, hoje não converso por que tenho tu, isso tá ótimo, preciso de ninguém mais, sei que as vezes fui meio coisa do com tu, mas me desculpa, eu realmente te amo, isso não tem motivo de desconfiar, tu tem tudo de mim, literalmente, eu mostro tudo a tu, com quem falou comigo, com quem estou falando, tu sabe o que eu tô fazendo a todo momento, eu te conto tudo, literalmente, eu realmente me abrir 100% pra tu, não escondo nada, eu te amo tanto, tanto. Eu lembro do dia que eu fiquei fazendo medo a tu com a foto da momo KAKAKAKAKAKAKALALA, ano retrasado (2024), fiquei assustando tu com a foto da momo e depois fiquei com medo junto JKKKKKKKKKKKKK, eu sei que tu não consegue se abrir comigo nem 30%, mas isso pra mim não e nada, só tu me amando já é o bastante, entendo que também tem coisas que tu realmente quer contar e não consegue, isso e difícil por que tu nunca contou algo pra ninguém, pra mim ainda conta, difícil e mas conta, isso e um avanço de que tu realmente confia em mim, tu sabe como me machucar e sabe como fazer eu me sentir bem, feliz e até mesmo fazer chorar, sim, sou difícil de chorar, mas tu facilmente consegue fazer eu chorar, eu sei que isso era pra ser um "texto" de sei lá, 2 anos que nós se conhece, mas tá bom, estou escrevendo isso faz 1 hora já, sim, tudo isso escrito em 1 hora até aqui *"06:32",* eu me preocupo demais com tu, me preocupo muito mesmo, se tu sumir por 10 minutos sem dizer o que foi, já fico com medo e nervoso, eu disse que não tenho mais dependência emocional ou sei lá, mas eu ainda tenho, sempre tive, minha cabeça só descreve tu, só penso no futuro com tu, como vai ser, como vai ser as histórias prós nosso futuro filho, aiaai, só aguárando esse dia chegar, finalmente, eu não consigo escrever nada sem dizer "te amo", tu sempre vai ser o dentro das atenções, sempre tu em primeiro lugar, não vou trocar amizades, nem ser falso, mas tu sempre vai ser em primeiro lugar, enfim, né? Mas realmente eu te amo tanto, amor da minha vida, minha nené, minha bonequinha de vudu, mijona, bebezona, sr.perfeitinha, foda-se, se tu e perfeita só pra mim, isso e o que é importa, eu amo tu, teus olhos, tuas risada "hahahay", eu amo tu, incrível como isso e bom, amar uma pessoa e ser amado, isso e tão bom, tão bom mesmo, aí eu te amo tanto 😓, só queria um abraço teu, bem forte mesmo, fora isso, eu te amo tanto meu deus, tanto, tanto, tanto que dá vontade de chorar 😓😓😓😓😓😓😓😓😓😓😓😓😓😓😓😓😓😓😓😓, eu te amo tanto thallyta, amor tu vai ser á garota que eu mais vou amar nessa vida, do começo ao fim da vida, tu foi, tá sendo e vai continuar sendo o amor da minha vida, primeira garota que eu tô realmente amando de alma, coração e corpo, eu tô me entregando 100% a tu, mesmo que eu já tenha me entregando, quero fazer um pacto com tu, quero viver em tu, teus olhos são meu mundo, tu meu universo, eu te amo tanto que tu não faz nem noção, se um dia eu morrer, nunca diga que ama outro alguém, por favor, mesmo eu morrendo eu vou amar tu, tu sempre vai ser a peça principal do meu coração, da minha alma, eu sou todo teu, foda-se si tu querer me espanca, me manter em cacere privado, eu só quero saber que tu tá perto de mim, é que continua me amando, que teclado filha da puta, fica coisando a DESGRAÇA DO EMOJI ENQUANTO EU TO ESCREVENDO ARRGHHHHH, mas voltando né, se não fosse tu, eu seria uma pessoa totalmente diferente que sou hoje, eu faço as coisas por tu, nunca e pensando em mim, como eu disse e digo, tu em primeiro lugar em tudo, tu me ama pelo o que eu sou e que eu tô sendo, não pela mísera da minha aparência, isso e bom, ótimo, me sinto tão bem com isso, eu sempre vou amar tu, sempre, amor da minha vida, eu te amo tanto caralho."
+                    </p>
+                </div>
+                
+                <p style="font-size: 1.1rem; line-height: 1.7;">
+                    eu te amo rs
+                </p>
+                
+                <!-- =========================================== -->
+                <!-- FIM DA ÁREA PARA INSERIR TEXTO PERSONALIZADO -->
+                <!-- =========================================== -->
+                
+                <div class="text-center mt-30">
+                    <button id="backToHome" class="btn btn-voltar">
+                        Voltar ao início
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTAINER PARA CORAÇÕES ANIMADOS -->
+    <div class="hearts-container" id="hearts-container"></div>
+
+    <script>
+        // ===========================================
+        // CONSTANTES (RESPOSTAS CORRETAS)
+        // ===========================================
+        const CORRECT_DATE1 = "10/01/2024";
+        const CORRECT_DATE2 = "10/11/2025";
+        const CORRECT_DATE3 = "10012024";
+        const CORRECT_DATE4 = "10112025";
+        
+        // ===========================================
+        // VARIÁVEIS GLOBAIS
+        // ===========================================
+        let attempts = 3;
+        let correctBalloonIndex = null;
+
+        // ===========================================
+        // FUNÇÕES DE NAVEGAÇÃO
+        // ===========================================
+        function showScreen(screenId) {
+            // Esconde todas as telas
+            document.querySelectorAll('.card').forEach(card => {
+                card.classList.add('hidden');
+            });
+            
+            // Mostra a tela solicitada
+            document.getElementById(screenId).classList.remove('hidden');
+            
+            // Inicializa a tela se necessário
+            if (screenId === 'balloon-screen') {
+                generateBalloons();
+            } else if (screenId === 'questions-screen') {
+                resetQuestions();
+            } else if (screenId === 'present-screen') {
+                createHeartsAnimation();
+            }
+        }
+
+        // ===========================================
+        // EVENT LISTENERS PARA TELA INICIAL
+        // ===========================================
+        document.getElementById('btnSereia').addEventListener('click', () => {
+            showScreen('balloon-screen');
+        });
+
+        document.getElementById('btnVampira').addEventListener('click', () => {
+            showScreen('vampire-screen');
+        });
+
+        // ===========================================
+        // FUNÇÕES PARA PÁGINA DOS BALÕES
+        // ===========================================
+        function generateBalloons() {
+            const container = document.getElementById('balloon-container');
+            container.innerHTML = '';
+            
+            // Gera 8 balões
+            const balloonCount = 8;
+            correctBalloonIndex = Math.floor(Math.random() * balloonCount);
+            
+            for (let i = 0; i < balloonCount; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = `balloon balloon-${(i % 8) + 1}`;
+                balloon.dataset.index = i;
+                
+                balloon.addEventListener('click', function() {
+                    const index = parseInt(this.dataset.index);
+                    this.classList.add('popped');
+                    
+                    // Verifica se é o balão correto
+                    if (index === correctBalloonIndex) {
+                        setTimeout(() => {
+                            showScreen('questions-screen');
+                        }, 600);
+                    }
+                });
+                
+                container.appendChild(balloon);
+            }
+        }
+
+        // ===========================================
+        // FUNÇÕES PARA PÁGINA DE PERGUNTAS
+        // ===========================================
+        function resetQuestions() {
+            attempts = 3;
+            updateAttemptsDisplay();
+            
+            // Mostra primeira pergunta
+            document.getElementById('question-1').classList.remove('hidden');
+            document.getElementById('question-2').classList.add('hidden');
+            document.getElementById('question-3').classList.add('hidden');
+            
+            // Limpa inputs
+            document.getElementById('date1').value = '';
+            document.getElementById('date2').value = '';
+        }
+
+        function updateAttemptsDisplay() {
+            document.getElementById('attempts').textContent = `Tentativas restantes: ${attempts}`;
+        }
+
+        // Validação de data
+        function isValidDateFormat(dateStr) {
+            const regex = /^\d{2}\/\d{2}\/\d{4}$/;
+            return regex.test(dateStr);
+        }
+
+        // Máscara para data
+        function applyDateMask(input) {
+            let value = input.value.replace(/\D/g, '');
+            
+            if (value.length > 2) {
+                value = value.substring(0,2) + '/' + value.substring(2);
+            }
+            if (value.length > 5) {
+                value = value.substring(0,5) + '/' + value.substring(5,9);
+            }
+            
+            input.value = value;
+        }
+
+        // ===========================================
+        // EVENT LISTENERS PARA PERGUNTAS
+        // ===========================================
+        // Máscara para inputs de data
+        document.getElementById('date1').addEventListener('input', function() {
+            applyDateMask(this);
+        });
+
+        document.getElementById('date2').addEventListener('input', function() {
+            applyDateMask(this);
+        });
+
+        // Botão próxima pergunta 1
+        document.getElementById('next1').addEventListener('click', function() {
+            const dateInput = document.getElementById('date1').value;
+            
+            if (!isValidDateFormat(dateInput)) {
+                document.getElementById('error-date1').style.display = 'block';
+                return;
+            }
+            
+            if (dateInput !== CORRECT_DATE1) {
+                attempts--;
+                updateAttemptsDisplay();
+                
+                if (attempts <= 0) {
+                    handleGameOver();
+                    return;
+                }
+            }
+            
+            document.getElementById('question-1').classList.add('hidden');
+            document.getElementById('question-2').classList.remove('hidden');
+        });
+
+        // Botão próxima pergunta 2
+        document.getElementById('next2').addEventListener('click', function() {
+            document.getElementById('question-2').classList.add('hidden');
+            document.getElementById('question-3').classList.remove('hidden');
+        });
+
+        // Botões Sim/Não da pergunta 2
+        document.getElementById('btnYes').addEventListener('click', function() {
+            this.innerHTML = 'Sim 💖';
+            setTimeout(() => {
+                this.innerHTML = 'Sim';
+            }, 1000);
+        });
+
+        document.getElementById('btnNo').addEventListener('click', function() {
+            this.innerHTML = 'Não 😢';
+            setTimeout(() => {
+                this.innerHTML = 'Não';
+            }, 1000);
+        });
+
+        // Submissão final
+        document.getElementById('submitAnswers').addEventListener('click', function() {
+            const dateInput = document.getElementById('date2').value;
+            
+            if (!isValidDateFormat(dateInput)) {
+                document.getElementById('error-date2').style.display = 'block';
+                return;
+            }
+            
+            if (dateInput !== CORRECT_DATE2) {
+                attempts--;
+                updateAttemptsDisplay();
+                
+                if (attempts <= 0) {
+                    handleGameOver();
+                    return;
+                } else {
+                    alert("Resposta incorreta! Tente novamente.");
+                    return;
+                }
+            }
+            
+            // Sucesso!
+            showScreen('present-screen');
+        });
+
+        // ===========================================
+        // GAME OVER
+        // ===========================================
+        function handleGameOver() {
+            alert("Suas tentativas acabaram! Voltando ao início...");
+            showScreen('home-screen');
+        }
+
+        // ===========================================
+        // ANIMAÇÃO DE CORAÇÕES
+        // ===========================================
+        function createHeartsAnimation() {
+            const container = document.getElementById('hearts-container');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createHeart();
+                }, i * 200);
+            }
+        }
+
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤';
+            
+            const startX = Math.random() * 100;
+            heart.style.left = `${startX}vw`;
+            
+            const size = 20 + Math.random() * 40;
+            heart.style.fontSize = `${size}px`;
+            
+            container.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // ===========================================
+        // EVENT LISTENERS PARA PÁGINA VAMPIRA
+        // ===========================================
+        document.getElementById('vampireYes').addEventListener('click', () => {
+            showScreen('home-screen');
+        });
+
+        document.getElementById('vampireNo').addEventListener('click', () => {
+            document.getElementById('vampireMessage').textContent = "Realmente, ele não escolheu essa.";
+            document.getElementById('vampireMessage').classList.remove('hidden');
+        });
+
+        // ===========================================
+        // EVENT LISTENERS PARA PRESENTE
+        // ===========================================
+        document.getElementById('presentBox').addEventListener('click', function() {
+            this.style.animation = 'pop 0.8s forwards';
+            
+            setTimeout(() => {
+                this.style.display = 'none';
+                document.getElementById('present-content').classList.remove('hidden');
+            }, 800);
+        });
+
+        document.getElementById('backToHome').addEventListener('click', () => {
+            showScreen('home-screen');
+        });
+
+        // ===========================================
+        // INICIALIZAÇÃO
+        // ===========================================
+        // Garante que só a tela inicial está visível ao carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.card').forEach(card => {
+                if (card.id !== 'home-screen') {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
